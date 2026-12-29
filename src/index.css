@@ -1388,30 +1388,35 @@ tr:last-child td { border-bottom: none; }
   .category-toggle-badge { padding: 6px 12px; font-size: 0.78rem; }
 
   .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 12px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 14px;
   }
-  .product-media { height: 132px; }
-  .product-label-pill { top: 7px; left: 7px; padding: 3px 7px; font-size: 0.58rem; }
-  .product-body { padding: 10px 10px 12px; }
-  .product-body h3 { font-size: 0.94rem; margin-bottom: 3px; line-height: 1.25; }
+  .product-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 237, 228, 0.84) 100%);
+    border-color: rgba(35, 20, 14, 0.14);
+    box-shadow: 0 8px 24px rgba(35, 20, 14, 0.08);
+  }
+  .product-media { height: 210px; }
+  .product-label-pill { top: 10px; left: 10px; padding: 4px 10px; font-size: 0.66rem; }
+  .product-body { padding: 14px 16px 16px; }
+  .product-body h3 { font-size: 1.15rem; margin-bottom: 5px; line-height: 1.25; }
   .product-body p {
-    font-size: 0.74rem;
-    margin-bottom: 10px;
+    font-size: 0.86rem;
+    margin-bottom: 14px;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .product-rating-row { font-size: 0.68rem; margin-bottom: 4px; }
-  .price-tag { font-size: 0.95rem; }
-  .product-footer { gap: 6px; }
-  .product-footer .btn-sm { padding: 5px 10px; font-size: 0.74rem; }
-  .qty-stepper button { width: 24px; height: 24px; }
-  .qty-stepper span { min-width: 18px; font-size: 0.76rem; }
-  .inline-review-preview { flex: 0 0 92%; padding: 7px 8px; }
-  .carousel-btn { width: 22px; height: 22px; }
+  .product-rating-row { font-size: 0.78rem; margin-bottom: 6px; }
+  .price-tag { font-size: 1.18rem; }
+  .product-footer { gap: 10px; }
+  .product-footer .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+  .qty-stepper button { width: 30px; height: 30px; }
+  .qty-stepper span { min-width: 24px; font-size: 0.86rem; }
+  .inline-review-preview { flex: 0 0 86%; padding: 9px 11px; }
+  .carousel-btn { width: 28px; height: 28px; }
 
   .panel { padding: 18px; border-radius: 18px; }
   .panel-sm { padding: 14px; }

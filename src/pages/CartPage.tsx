@@ -515,16 +515,15 @@ export function CartPage() {
 
           <button
             type="button"
-            className="btn btn-whatsapp btn-lg"
+            className="btn btn-cream btn-lg"
             style={{ width: '100%' }}
             disabled={placing}
             onClick={handleCheckout}
           >
-            <MessageCircle size={18} />
-            {placing ? 'Placing Order...' : 'Place Order & Pay via WhatsApp'}
+            {placing ? 'Processing...' : 'Pay Now'}
           </button>
-          <p style={{ fontSize: '0.75rem', color: 'rgba(250,246,240,0.66)', margin: '10px 0 0', textAlign: 'center' }}>
-            Shows scannable UPI QR &amp; redirects to WhatsApp Business with full order summary.
+          <p style={{ fontSize: '0.78rem', color: 'rgba(250,246,240,0.74)', margin: '10px 0 0', textAlign: 'center' }}>
+            We are chatty — just one step away to grab your things... :)
           </p>
         </aside>
       </div>
@@ -589,8 +588,11 @@ export function CartPage() {
                 className="btn btn-whatsapp btn-lg"
                 style={{ width: '100%' }}
               >
-                <MessageCircle size={18} /> Send Order on WhatsApp Business
+                <MessageCircle size={18} /> Send
               </a>
+              <p className="text-muted" style={{ fontSize: '0.78rem', margin: '0', textAlign: 'center' }}>
+                We are chatty — just one step away to grab your things... :)
+              </p>
               <button
                 type="button"
                 className="btn btn-outline"
