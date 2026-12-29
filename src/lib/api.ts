@@ -24,7 +24,7 @@ export function getSettings(): AppSettings {
       return {
         emailNotifications: parsed.emailNotifications ?? true,
         orderUpdates: parsed.orderUpdates ?? true,
-        whatsappNumber: parsed.whatsappNumber || '+91-9121969139',
+        whatsappNumber: parsed.whatsappNumber && parsed.whatsappNumber !== '+91-9121969139' ? parsed.whatsappNumber : '+91-9281295036',
         upiId: parsed.upiId ?? '',
         businessName: parsed.businessName ?? 'Krishva Homemade Chocolates',
       };
@@ -35,7 +35,7 @@ export function getSettings(): AppSettings {
   return {
     emailNotifications: true,
     orderUpdates: true,
-    whatsappNumber: '+91-9121969139',
+    whatsappNumber: '+91-9281295036',
     upiId: '',
     businessName: 'Krishva Homemade Chocolates',
   };
