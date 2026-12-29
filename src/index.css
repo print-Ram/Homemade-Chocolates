@@ -1,5 +1,5 @@
 :root {
-  /* Classic Dual-Tone Palette: Espresso Cocoa & Warm Ivory Cream */
+  /* Classic Luxury Palette: Espresso Cocoa, Warm Ivory Cream + Burnished Gold & Artisanal Accents */
   --cocoa: #23140e;
   --cocoa-deep: #180d09;
   --cocoa-soft: #382219;
@@ -7,6 +7,10 @@
   --cream: #faf6f0;
   --cream-warm: #f2ebe1;
   --cream-deep: #e6dacb;
+  --gold: #c58b3b;
+  --gold-soft: #e9d1a6;
+  --terracotta: #b84a39;
+  --sage: #31644a;
   --cream-line: rgba(35, 20, 14, 0.12);
   --light-line: rgba(250, 246, 240, 0.16);
 
@@ -527,26 +531,32 @@ button, input, select, textarea {
   border-color: var(--cocoa);
 }
 
-/* Category Banner Card */
+/* Category Banner Card — Distinct Collection Header */
 .category-section {
-  margin-bottom: 34px;
+  margin-bottom: 18px;
 }
 
 .category-banner {
   position: relative;
-  border-radius: var(--radius-lg);
+  border-radius: 18px;
   overflow: hidden;
-  min-height: 146px;
+  min-height: 118px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px 34px;
+  padding: 20px 26px;
   cursor: pointer;
   background-size: cover;
   background-position: center;
-  border: 1px solid var(--cream-line);
-  box-shadow: var(--shadow-md);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  border: 1px solid rgba(197, 139, 59, 0.4);
+  border-left: 6px solid var(--gold);
+  box-shadow: 0 10px 28px rgba(24, 13, 9, 0.16);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-radius 0.2s ease;
+}
+
+.category-banner.is-open {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
 }
 
 .category-banner:hover {
@@ -558,33 +568,44 @@ button, input, select, textarea {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(95deg, rgba(24, 13, 9, 0.84) 0%, rgba(35, 20, 14, 0.56) 60%, rgba(24, 13, 9, 0.42) 100%);
+  background: linear-gradient(100deg, rgba(24, 13, 9, 0.88) 0%, rgba(35, 20, 14, 0.68) 58%, rgba(24, 13, 9, 0.52) 100%);
 }
 
 .category-banner-glass {
   position: relative;
   z-index: 2;
-  padding: 16px 22px;
-  border-radius: var(--radius-md);
-  background: rgba(250, 246, 240, 0.12);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(250, 246, 240, 0.22);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(250, 246, 240, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(233, 209, 166, 0.26);
   color: var(--cream);
   max-width: 680px;
 }
 
+.category-eyebrow {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 4px;
+}
+
 .category-banner-glass h2 {
   font-family: var(--font-serif);
-  font-size: 1.55rem;
-  margin: 0 0 4px;
+  font-size: 1.48rem;
+  margin: 0 0 3px;
   font-weight: 600;
+  color: #fff;
 }
 
 .category-banner-glass p {
   margin: 0;
-  font-size: 0.88rem;
-  color: rgba(250, 246, 240, 0.86);
+  font-size: 0.85rem;
+  color: rgba(250, 246, 240, 0.84);
 }
 
 .category-toggle-badge {
@@ -593,33 +614,43 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
+  padding: 8px 15px;
   border-radius: var(--radius-pill);
-  background: rgba(250, 246, 240, 0.92);
-  color: var(--cocoa);
-  font-size: 0.82rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(135deg, #e9d1a6 0%, #c58b3b 100%);
+  color: var(--cocoa-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+  flex-shrink: 0;
 }
 
-/* Product Grid & Cards */
+/* Expanded category tray visually nests products under their category */
+.category-products-tray {
+  margin-top: 0;
+  padding: 16px;
+  border-radius: 0 0 18px 18px;
+  background: rgba(197, 139, 59, 0.06);
+  border: 1px solid rgba(197, 139, 59, 0.22);
+  border-top: none;
+  border-left: 6px solid rgba(197, 139, 59, 0.55);
+}
+
+/* Product Grid & Cards — Bright Crisp Item Cards */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-  gap: 22px;
-  margin-top: 20px;
+  gap: 20px;
+  margin-top: 0;
 }
 
 .product-card {
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--cream-line);
-  box-shadow: var(--shadow-sm);
+  background: #ffffff;
+  border: 1px solid rgba(35, 20, 14, 0.10);
+  box-shadow: 0 6px 20px rgba(35, 20, 14, 0.06);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
@@ -974,15 +1005,33 @@ tr:last-child td { border-bottom: none; }
   left: 12px;
   padding: 5px 11px;
   border-radius: var(--radius-pill);
-  background: rgba(250, 246, 240, 0.90);
+  background: rgba(250, 246, 240, 0.94);
   backdrop-filter: blur(10px);
   color: var(--cocoa);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  border: 1px solid rgba(35, 20, 14, 0.14);
+  border: 1px solid rgba(197, 139, 59, 0.35);
   box-shadow: var(--shadow-sm);
+}
+
+.product-label-pill.label-best {
+  background: linear-gradient(135deg, #f3dfb8 0%, #c58b3b 100%);
+  color: var(--cocoa-deep);
+  border-color: #c58b3b;
+}
+
+.product-label-pill.label-hot {
+  background: var(--terracotta);
+  color: #fff;
+  border-color: var(--terracotta);
+}
+
+.product-label-pill.label-top {
+  background: var(--sage);
+  color: #fff;
+  border-color: var(--sage);
 }
 
 .product-rating-row {
@@ -1389,13 +1438,17 @@ tr:last-child td { border-bottom: none; }
 
   .product-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 14px;
+    gap: 14px;
+    margin-top: 0;
+  }
+  .category-products-tray {
+    padding: 12px;
+    border-left-width: 5px;
   }
   .product-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 237, 228, 0.84) 100%);
-    border-color: rgba(35, 20, 14, 0.14);
-    box-shadow: 0 8px 24px rgba(35, 20, 14, 0.08);
+    background: #ffffff;
+    border-color: rgba(35, 20, 14, 0.10);
+    box-shadow: 0 6px 18px rgba(35, 20, 14, 0.07);
   }
   .product-media { height: 210px; }
   .product-label-pill { top: 10px; left: 10px; padding: 4px 10px; font-size: 0.66rem; }

@@ -47,6 +47,13 @@ function getDisplayReviews(product: Product, realReviews: Review[]): Review[] {
   ];
 }
 
+function getLabelClass(label: string): string {
+  if (label === 'Best Seller') return 'label-best';
+  if (label === 'Hot Sale') return 'label-hot';
+  if (label === 'Top Rated') return 'label-top';
+  return '';
+}
+
 function ProductImageCarousel({
   product,
   label,
@@ -85,7 +92,7 @@ function ProductImageCarousel({
           img.src = '/choco.jpg';
         }}
       />
-      <span className="product-label-pill">{label}</span>
+      <span className={`product-label-pill ${getLabelClass(label)}`}>{label}</span>
 
       {images.length > 1 && (
         <>
@@ -175,12 +182,13 @@ export function HomePage() {
       }
       setStandaloneCategories(cats);
 
+      // Keep ALL categories collapsed by default for a clean scannable catalog
       const initialExpanded: Record<string, boolean> = {};
       cats.forEach((c) => {
-        initialExpanded[normalizeCategory(c.name)] = true;
+        initialExpanded[normalizeCategory(c.name)] = false;
       });
       list.forEach((p) => {
-        initialExpanded[normalizeCategory(p.category)] = true;
+        initialExpanded[normalizeCategory(p.category)] = false;
       });
       setExpanded(initialExpanded);
       loadProductReviews(list);
@@ -376,17 +384,22 @@ export function HomePage() {
         </div>
       ) : (
         Object.entries(grouped).map(([category, group]) => {
-          const isOpen = expanded[category] ?? true;
+          // Auto-open when user filters to a specific category or types a search query
+          const isOpen =
+            searchTerm.trim().length > 0 || selectedCategory !== 'All'
+              ? true
+              : (expanded[category] ?? false);
           return (
             <section key={category} className="category-section">
               <div
-                className="category-banner"
+                className={`category-banner ${isOpen ? 'is-open' : ''}`}
                 style={{ backgroundImage: `url(${group.imageUrl})` }}
                 onClick={() =>
-                  setExpanded((prev) => ({ ...prev, [category]: !(prev[category] ?? true) }))
+                  setExpanded((prev) => ({ ...prev, [category]: !(prev[category] ?? false) }))
                 }
               >
                 <div className="category-banner-glass">
+                  <span className="category-eyebrow">Collection</span>
                   <h2>{category}</h2>
                   <p>{group.description}</p>
                   {group.tags.length > 0 && (
@@ -395,7 +408,7 @@ export function HomePage() {
                         <span
                           key={t}
                           className="badge"
-                          style={{ background: 'rgba(250,246,240,0.2)', color: 'var(--cream)', borderColor: 'rgba(250,246,240,0.3)', fontSize: '0.68rem' }}
+                          style={{ background: 'rgba(233,209,166,0.2)', color: '#fff', borderColor: 'rgba(233,209,166,0.4)', fontSize: '0.68rem' }}
                         >
                           #{t}
                         </span>
@@ -404,13 +417,14 @@ export function HomePage() {
                   )}
                 </div>
                 <span className="category-toggle-badge">
-                  {group.items.length} items {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  {group.items.length} item{group.items.length === 1 ? '' : 's'} {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                 </span>
               </div>
 
               {isOpen && (
-                group.items.length === 0 ? (
-                  <div className="panel-sm glass-light" style={{ marginTop: 14, textAlign: 'center' }}>
+                <div className="category-products-tray">
+                {group.items.length === 0 ? (
+                  <div className="panel-sm glass-light" style={{ textAlign: 'center' }}>
                     <strong className="font-serif" style={{ fontSize: '1.05rem' }}>Coming Soon</strong>
                     <p className="text-muted" style={{ margin: '4px 0 0', fontSize: '0.84rem' }}>
                       We are crafting new creations for this collection.
@@ -436,7 +450,7 @@ export function HomePage() {
                           <div className="product-body">
                             <div className="product-rating-row">
                               <span className="rating-chip">
-                                <Star size={12} fill="#23140e" color="#23140e" />
+                                <Star size={12} fill="#c58b3b" color="#c58b3b" />
                                 {reviewCount > 1
                                   ? `${avgRating.toFixed(1)} (${reviewCount})`
                                   : reviewCount === 1
@@ -496,7 +510,7 @@ export function HomePage() {
                                       {resolveReviewerName(rev, user)}
                                     </strong>
                                     <span className="rating-chip">
-                                      <Star size={11} fill="#23140e" color="#23140e" /> {rev.rating}/5
+                                      <Star size={11} fill="#c58b3b" color="#c58b3b" /> {rev.rating}/5
                                     </span>
                                   </div>
                                   <span className="inline-review-text">{rev.comment}</span>
@@ -508,7 +522,8 @@ export function HomePage() {
                       );
                     })}
                   </div>
-                )
+                )}
+                </div>
               )}
             </section>
           );
